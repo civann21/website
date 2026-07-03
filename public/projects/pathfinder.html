@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pathfinder — Bedirhan Civan</title>
+<meta name="description" content="Interactive pathfinding visualizer by Bedirhan Civan — BFS, Dijkstra, Greedy Best-First and A* with maze generation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF5C38'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-weight='900' font-size='19' fill='%23F6F4EE' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script defer src="/js/main.js"></script>
+<style>
+  .board-wrap{overflow-x:auto;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);padding:14px;box-shadow:var(--shadow)}
+  #board{
+    display:grid;
+    grid-template-columns:repeat(42,20px);
+    grid-auto-rows:20px;
+    gap:1px;width:max-content;margin:0 auto;
+    touch-action:none;user-select:none;
+  }
+  .cell{background:var(--paper);border-radius:3px;cursor:crosshair}
+  .cell.wall{background:var(--ink);animation:wallin .12s ease}
+  @keyframes wallin{from{transform:scale(.6)}}
+  .cell.start{background:var(--mint);border:2px solid var(--ink);cursor:grab}
+  .cell.end{background:var(--coral);border:2px solid var(--ink);cursor:grab}
+  .cell.visited{background:var(--sky-l);animation:visit .5s ease}
+  @keyframes visit{from{background:var(--lilac);transform:scale(.5);border-radius:50%}}
+  .cell.path{background:var(--sun);animation:pathin .4s ease}
+  @keyframes pathin{from{transform:scale(.4)}}
+  @media (prefers-reduced-motion:reduce){.cell{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="logo" href="/">bedirhan<span>.</span>civan</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects">Projects</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a class="btn small ghost head-cta" href="/#guestbook">Sign the wall ✍️</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="demo-head">
+      <a class="back" href="/projects">← All projects</a>
+      <h1>Pathfinder 🧭</h1>
+      <p class="demo-sub">Draw walls with your mouse, drag the <b style="color:var(--mint)">start</b> and <b style="color:var(--coral)">end</b> squares around, then hit <b>Run</b>. Or press <b>Maze</b> and let the recursive division algorithm build the labyrinth for you.</p>
+    </div>
+
+    <div class="toolbar">
+      <label>Algorithm
+        <select id="alg">
+          <option value="astar">A* (Manhattan)</option>
+          <option value="dijkstra">Dijkstra</option>
+          <option value="bfs">Breadth-First Search</option>
+          <option value="greedy">Greedy Best-First</option>
+        </select>
+      </label>
+      <label>Speed <input id="speed" type="range" min="1" max="30" value="12"></label>
+      <span class="sep"></span>
+      <button class="tb-btn go" id="run">▶ Run</button>
+      <button class="tb-btn" id="maze">🌀 Maze</button>
+      <button class="tb-btn" id="clear-path">Clear path</button>
+      <button class="tb-btn" id="clear-all">Clear all</button>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:var(--mint)"></i>Start</span>
+      <span><i style="background:var(--coral)"></i>End</span>
+      <span><i style="background:var(--ink)"></i>Wall</span>
+      <span><i style="background:var(--sky-l)"></i>Visited</span>
+      <span><i style="background:var(--sun)"></i>Shortest path</span>
+    </div>
+
+    <div class="statbar">
+      <span class="stat">Visited: <b id="st-visited">0</b></span>
+      <span class="stat">Path length: <b id="st-path">–</b></span>
+      <span class="stat">Compute: <b id="st-time">–</b></span>
+    </div>
+
+    <div class="board-wrap"><div id="board" aria-label="Pathfinding grid"></div></div>
+
+    <p class="demo-note">
+      <b>Under the hood:</b> ~200 lines of plain JavaScript, no libraries. The four algorithms share one
+      priority-queue-based search core; only the priority function changes — cost so far (Dijkstra),
+      heuristic only (Greedy), or both (A*). BFS gets its own plain queue. The maze is classic recursive
+      division. Try Greedy on a maze and watch it make confidently terrible decisions.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>More where that came from.<br><a href="/projects">Back to projects →</a></h2>
+    <div class="foot-links">
+      <a href="https://github.com/bedirhancivan" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/bedirhancivan" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:hello@bedirhancivan.com">hello@bedirhancivan.com</a>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Bedirhan Civan · hand-built with Express + vanilla JS</span>
+      <span id="visits"></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const ROWS = 24, COLS = 42, N = ROWS * COLS;
+  const board = document.getElementById("board");
+  const cells = [];
+  let walls = new Uint8Array(N);
+  let start = idx(12, 8), end = idx(12, 33);
+  let running = false, runToken = 0;
+  let dragTarget = null; // "start" | "end" | null
+  let painting = false, paintValue = 1;
+
+  function idx(r, c) { return r * COLS + c; }
+  function rc(i) { return [Math.floor(i / COLS), i % COLS]; }
+
+  /* ---------- build grid ---------- */
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement("div");
+    d.className = "cell";
+    d.dataset.i = i;
+    board.appendChild(d);
+    cells.push(d);
+  }
+  paintStatics();
+
+  function paintStatics() {
+    cells[start].classList.add("start");
+    cells[end].classList.add("end");
+  }
+
+  /* ---------- pointer interaction ---------- */
+  function cellFromEvent(e) {
+    const t = document.elementFromPoint(e.clientX, e.clientY);
+    return t && t.classList && t.classList.contains("cell") ? +t.dataset.i : -1;
+  }
+  board.addEventListener("pointerdown", (e) => {
+    if (running) return;
+    const i = cellFromEvent(e);
+    if (i < 0) return;
+    board.setPointerCapture(e.pointerId);
+    if (i === start) { dragTarget = "start"; return; }
+    if (i === end) { dragTarget = "end"; return; }
+    painting = true;
+    paintValue = walls[i] ? 0 : 1;
+    setWall(i, paintValue);
+  });
+  board.addEventListener("pointermove", (e) => {
+    if (running) return;
+    const i = cellFromEvent(e);
+    if (i < 0) return;
+    if (dragTarget) {
+      if (i === start || i === end || walls[i]) return;
+      if (dragTarget === "start") {
+        cells[start].classList.remove("start"); start = i;
+      } else {
+        cells[end].classList.remove("end"); end = i;
+      }
+      clearSearch();
+      paintStatics();
+    } else if (painting) {
+      setWall(i, paintValue);
+    }
+  });
+  const stopPointer = () => { painting = false; dragTarget = null; };
+  board.addEventListener("pointerup", stopPointer);
+  board.addEventListener("pointercancel", stopPointer);
+
+  function setWall(i, v) {
+    if (i === start || i === end) return;
+    walls[i] = v;
+    cells[i].classList.toggle("wall", !!v);
+    cells[i].classList.remove("visited", "path");
+  }
+
+  /* ---------- search core ---------- */
+  function neighbors(i) {
+    const [r, c] = rc(i), out = [];
+    if (r > 0) out.push(i - COLS);
+    if (r < ROWS - 1) out.push(i + COLS);
+    if (c > 0) out.push(i - 1);
+    if (c < COLS - 1) out.push(i + 1);
+    return out.filter((n) => !walls[n]);
+  }
+  function manhattan(i) {
+    const [r, c] = rc(i), [er, ec] = rc(end);
+    return Math.abs(r - er) + Math.abs(c - ec);
+  }
+
+  function solve(alg) {
+    const prev = new Int32Array(N).fill(-1);
+    const order = [];
+    let found = false;
+
+    if (alg === "bfs") {
+      const seen = new Uint8Array(N);
+      const q = [start];
+      seen[start] = 1;
+      let head = 0;
+      while (head < q.length) {
+        const i = q[head++];
+        order.push(i);
+        if (i === end) { found = true; break; }
+        for (const n of neighbors(i)) {
+          if (!seen[n]) { seen[n] = 1; prev[n] = i; q.push(n); }
+        }
+      }
+    } else {
+      const dist = new Float64Array(N).fill(Infinity);
+      const closed = new Uint8Array(N);
+      dist[start] = 0;
+      const open = [[priority(alg, 0, start), start]];
+      while (open.length) {
+        let best = 0;
+        for (let k = 1; k < open.length; k++) if (open[k][0] < open[best][0]) best = k;
+        const [, i] = open.splice(best, 1)[0];
+        if (closed[i]) continue;
+        closed[i] = 1;
+        order.push(i);
+        if (i === end) { found = true; break; }
+        for (const n of neighbors(i)) {
+          const g = dist[i] + 1;
+          if (g < dist[n]) {
+            dist[n] = g;
+            prev[n] = i;
+            open.push([priority(alg, g, n), n]);
+          }
+        }
+      }
+    }
+
+    const path = [];
+    if (found) {
+      let i = end;
+      while (i !== -1) { path.push(i); i = prev[i]; }
+      path.reverse();
+    }
+    return { order, path, found };
+  }
+  function priority(alg, g, i) {
+    if (alg === "dijkstra") return g;
+    if (alg === "greedy") return manhattan(i);
+    return g + manhattan(i); // astar
+  }
+
+  /* ---------- animation ---------- */
+  const $ = (id) => document.getElementById(id);
+  const runBtn = $("run");
+
+  function clearSearch() {
+    cells.forEach((c) => c.classList.remove("visited", "path"));
+    $("st-visited").textContent = "0";
+    $("st-path").textContent = "–";
+    $("st-time").textContent = "–";
+  }
+
+  function run() {
+    if (running) { runToken++; setRunning(false); return; } // acts as Stop
+    clearSearch();
+    const t0 = performance.now();
+    const { order, path, found } = solve($("alg").value);
+    const ms = (performance.now() - t0).toFixed(1);
+    $("st-time").textContent = ms + " ms";
+    setRunning(true);
+    const token = ++runToken;
+    let vi = 0, pi = 0, visitedCount = 0;
+
+    function tick() {
+      if (token !== runToken) return;
+      const batch = +$("speed").value;
+      // phase 1: visited cells
+      let painted = 0;
+      while (vi < order.length && painted < batch) {
+        const i = order[vi++];
+        if (i !== start && i !== end) {
+          cells[i].classList.add("visited");
+          painted++;
+        }
+        visitedCount++;
+      }
+      $("st-visited").textContent = visitedCount;
+      if (vi < order.length) { requestAnimationFrame(tick); return; }
+      // phase 2: path
+      if (found) {
+        if (pi < path.length) {
+          const i = path[pi++];
+          if (i !== start && i !== end) cells[i].classList.add("path");
+          $("st-path").textContent = Math.max(path.length - 1, 0) + " steps";
+          setTimeout(() => { if (token === runToken) requestAnimationFrame(tick); }, 18);
+          return;
+        }
+      } else {
+        $("st-path").textContent = "no path 😬";
+      }
+      setRunning(false);
+    }
+    requestAnimationFrame(tick);
+  }
+  function setRunning(v) {
+    running = v;
+    runBtn.textContent = v ? "■ Stop" : "▶ Run";
+    ["maze", "clear-path", "clear-all", "alg"].forEach((id) => ($(id).disabled = v));
+  }
+
+  /* ---------- maze: recursive division ---------- */
+  function maze() {
+    runToken++;
+    walls = new Uint8Array(N);
+    cells.forEach((c) => c.classList.remove("wall"));
+    clearSearch();
+    divide(0, ROWS - 1, 0, COLS - 1);
+    walls[start] = 0; walls[end] = 0;
+    cells[start].classList.remove("wall");
+    cells[end].classList.remove("wall");
+    for (let i = 0; i < N; i++) cells[i].classList.toggle("wall", !!walls[i]);
+    paintStatics();
+  }
+  const evenBetween = (a, b) => {
+    const opts = [];
+    for (let v = a + 1; v < b; v++) if (v % 2 === 0) opts.push(v);
+    return opts.length ? opts[Math.floor(Math.random() * opts.length)] : -1;
+  };
+  const oddBetween = (a, b) => {
+    const opts = [];
+    for (let v = a; v <= b; v++) if (v % 2 === 1) opts.push(v);
+    return opts.length ? opts[Math.floor(Math.random() * opts.length)] : a;
+  };
+  function divide(r0, r1, c0, c1) {
+    const h = r1 - r0, w = c1 - c0;
+    if (h < 3 && w < 3) return;
+    const horizontal = h > w ? true : w > h ? false : Math.random() < 0.5;
+    if (horizontal) {
+      const wr = evenBetween(r0, r1);
+      if (wr < 0) return;
+      const gap = oddBetween(c0, c1);
+      for (let c = c0; c <= c1; c++) if (c !== gap) walls[idx(wr, c)] = 1;
+      divide(r0, wr - 1, c0, c1);
+      divide(wr + 1, r1, c0, c1);
+    } else {
+      const wc = evenBetween(c0, c1);
+      if (wc < 0) return;
+      const gap = oddBetween(r0, r1);
+      for (let r = r0; r <= r1; r++) if (r !== gap) walls[idx(r, wc)] = 1;
+      divide(r0, r1, c0, wc - 1);
+      divide(r0, r1, wc + 1, c1);
+    }
+  }
+
+  /* ---------- buttons ---------- */
+  runBtn.addEventListener("click", run);
+  $("maze").addEventListener("click", maze);
+  $("clear-path").addEventListener("click", () => { runToken++; setRunning(false); clearSearch(); });
+  $("clear-all").addEventListener("click", () => {
+    runToken++; setRunning(false);
+    walls = new Uint8Array(N);
+    cells.forEach((c) => c.classList.remove("wall"));
+    clearSearch();
+  });
+})();
+</script>
+</body>
+</html>

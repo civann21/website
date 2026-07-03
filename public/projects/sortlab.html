@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sort Lab — Bedirhan Civan</title>
+<meta name="description" content="Sorting algorithm visualizer by Bedirhan Civan — bubble, insertion, selection, merge and quick sort with live stats.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF5C38'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-weight='900' font-size='19' fill='%23F6F4EE' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script defer src="/js/main.js"></script>
+<style>
+  .bars{
+    display:flex;align-items:flex-end;gap:2px;height:340px;
+    border:2px solid var(--ink);border-radius:var(--r);
+    background:var(--card);padding:16px;box-shadow:var(--shadow);
+  }
+  .bar{
+    flex:1;background:var(--ink);border-radius:4px 4px 0 0;
+    transition:height .06s linear;min-width:2px;
+  }
+  .bar.cmp{background:var(--coral)}
+  .bar.wr{background:var(--cobalt)}
+  .bar.done{background:var(--mint)}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="logo" href="/">bedirhan<span>.</span>civan</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects">Projects</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a class="btn small ghost head-cta" href="/#guestbook">Sign the wall ✍️</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="demo-head">
+      <a class="back" href="/projects">← All projects</a>
+      <h1>Sort Lab 📊</h1>
+      <p class="demo-sub">Pick an algorithm and watch it wrestle a shuffled array into order — every <b style="color:var(--coral)">comparison</b> and <b style="color:var(--cobalt)">write</b> is shown and counted. Run bubble sort on 140 bars if you have somewhere to be later.</p>
+    </div>
+
+    <div class="toolbar">
+      <label>Algorithm
+        <select id="alg">
+          <option value="quick">Quick sort</option>
+          <option value="merge">Merge sort</option>
+          <option value="insertion">Insertion sort</option>
+          <option value="selection">Selection sort</option>
+          <option value="bubble">Bubble sort</option>
+        </select>
+      </label>
+      <label>Bars <input id="size" type="range" min="20" max="140" value="70"></label>
+      <label>Speed <input id="speed" type="range" min="1" max="50" value="35"></label>
+      <span class="sep"></span>
+      <button class="tb-btn go" id="sort">▶ Sort</button>
+      <button class="tb-btn" id="shuffle">🎲 New array</button>
+    </div>
+
+    <div class="statbar">
+      <span class="stat">Comparisons: <b id="st-cmp">0</b></span>
+      <span class="stat">Writes: <b id="st-wr">0</b></span>
+      <span class="stat">State: <b id="st-state">shuffled</b></span>
+    </div>
+
+    <div class="bars" id="bars" aria-label="Bar chart being sorted"></div>
+
+    <p class="demo-note">
+      <b>Under the hood:</b> each algorithm is written as a plain async function; awaiting a tiny
+      <span class="mono">sleep()</span> between operations is what makes the process visible. A shared
+      run-token cancels cleanly mid-sort, so mashing buttons won't corrupt the array. Merge sort's writes
+      spike because it copies back from an auxiliary array — the counters make the trade-offs you learn
+      in lectures suddenly very visible.
+    </p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>More where that came from.<br><a href="/projects">Back to projects →</a></h2>
+    <div class="foot-links">
+      <a href="https://github.com/bedirhancivan" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/bedirhancivan" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:hello@bedirhancivan.com">hello@bedirhancivan.com</a>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Bedirhan Civan · hand-built with Express + vanilla JS</span>
+      <span id="visits"></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const barsEl = $("bars");
+  let arr = [], bars = [];
+  let cmps = 0, writes = 0;
+  let running = false, token = 0;
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const delay = () => 51 - +$("speed").value;
+
+  function newArray() {
+    token++;
+    setRunning(false);
+    const n = +$("size").value;
+    arr = Array.from({ length: n }, () => 5 + Math.floor(Math.random() * 96));
+    barsEl.innerHTML = "";
+    bars = arr.map((v) => {
+      const b = document.createElement("div");
+      b.className = "bar";
+      b.style.height = v + "%";
+      barsEl.appendChild(b);
+      return b;
+    });
+    cmps = 0; writes = 0;
+    paintStats("shuffled");
+  }
+  function paintStats(state) {
+    $("st-cmp").textContent = cmps;
+    $("st-wr").textContent = writes;
+    if (state) $("st-state").textContent = state;
+  }
+
+  class Stopped extends Error {}
+  function check(t) { if (t !== token) throw new Stopped(); }
+
+  async function compare(t, i, j) {
+    check(t);
+    cmps++;
+    bars[i].classList.add("cmp");
+    bars[j].classList.add("cmp");
+    paintStats();
+    await sleep(delay());
+    bars[i].classList.remove("cmp");
+    bars[j].classList.remove("cmp");
+    return arr[i] - arr[j];
+  }
+  async function write(t, i, val) {
+    check(t);
+    writes++;
+    arr[i] = val;
+    bars[i].style.height = val + "%";
+    bars[i].classList.add("wr");
+    paintStats();
+    await sleep(delay());
+    bars[i].classList.remove("wr");
+  }
+  async function swap(t, i, j) {
+    const a = arr[i], b = arr[j];
+    await write(t, i, b);
+    await write(t, j, a);
+  }
+
+  /* ---------- algorithms ---------- */
+  async function bubble(t) {
+    for (let end = arr.length - 1; end > 0; end--)
+      for (let i = 0; i < end; i++)
+        if ((await compare(t, i, i + 1)) > 0) await swap(t, i, i + 1);
+  }
+  async function insertion(t) {
+    for (let i = 1; i < arr.length; i++) {
+      const key = arr[i];
+      let j = i - 1;
+      while (j >= 0 && (await compare(t, j, i)) > 0 && arr[j] > key) {
+        await write(t, j + 1, arr[j]);
+        j--;
+      }
+      await write(t, j + 1, key);
+    }
+  }
+  async function selection(t) {
+    for (let i = 0; i < arr.length - 1; i++) {
+      let min = i;
+      for (let j = i + 1; j < arr.length; j++)
+        if ((await compare(t, j, min)) < 0) min = j;
+      if (min !== i) await swap(t, i, min);
+    }
+  }
+  async function merge(t, lo = 0, hi = arr.length - 1) {
+    if (lo >= hi) return;
+    const mid = (lo + hi) >> 1;
+    await merge(t, lo, mid);
+    await merge(t, mid + 1, hi);
+    const left = arr.slice(lo, mid + 1), right = arr.slice(mid + 1, hi + 1);
+    let i = 0, j = 0, k = lo;
+    while (i < left.length && j < right.length) {
+      check(t);
+      cmps++; paintStats();
+      if (left[i] <= right[j]) await write(t, k++, left[i++]);
+      else await write(t, k++, right[j++]);
+    }
+    while (i < left.length) await write(t, k++, left[i++]);
+    while (j < right.length) await write(t, k++, right[j++]);
+  }
+  async function quick(t, lo = 0, hi = arr.length - 1) {
+    if (lo >= hi) return;
+    const pivot = arr[hi];
+    let p = lo;
+    for (let i = lo; i < hi; i++) {
+      check(t);
+      cmps++; paintStats();
+      bars[i].classList.add("cmp"); bars[hi].classList.add("cmp");
+      await sleep(delay());
+      bars[i].classList.remove("cmp"); bars[hi].classList.remove("cmp");
+      if (arr[i] < pivot) { if (i !== p) await swap(t, i, p); p++; }
+    }
+    if (p !== hi) await swap(t, p, hi);
+    await quick(t, lo, p - 1);
+    await quick(t, p + 1, hi);
+  }
+  const ALGS = { bubble, insertion, selection, merge, quick };
+
+  /* ---------- run ---------- */
+  const sortBtn = $("sort");
+  async function run() {
+    if (running) { token++; setRunning(false); paintStats("stopped"); return; }
+    bars.forEach((b) => b.classList.remove("done"));
+    cmps = 0; writes = 0;
+    paintStats("sorting…");
+    setRunning(true);
+    const t = ++token;
+    try {
+      await ALGS[$("alg").value](t);
+      // victory sweep
+      for (let i = 0; i < bars.length; i++) {
+        check(t);
+        bars[i].classList.add("done");
+        await sleep(6);
+      }
+      paintStats("sorted ✓");
+    } catch (e) {
+      if (!(e instanceof Stopped)) throw e;
+    } finally {
+      if (t === token) setRunning(false);
+    }
+  }
+  function setRunning(v) {
+    running = v;
+    sortBtn.textContent = v ? "■ Stop" : "▶ Sort";
+    $("shuffle").disabled = v;
+    $("alg").disabled = v;
+    $("size").disabled = v;
+  }
+
+  sortBtn.addEventListener("click", run);
+  $("shuffle").addEventListener("click", newArray);
+  $("size").addEventListener("input", newArray);
+  newArray();
+})();
+</script>
+</body>
+</html>

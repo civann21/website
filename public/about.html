@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Bedirhan Civan</title>
+<meta name="description" content="About Bedirhan Civan — computer science student at TUM, based in Stuttgart, and how this hand-built site works under the hood.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF5C38'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-weight='900' font-size='19' fill='%23F6F4EE' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script defer src="/js/main.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="logo" href="/">bedirhan<span>.</span>civan</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects">Projects</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a class="btn small ghost head-cta" href="/#guestbook">Sign the wall ✍️</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="eyebrow rv">The human behind the semicolons</p>
+      <h1 class="rv">A bit <span class="hl">about me</span></h1>
+
+      <div class="about-grid" style="margin-top:44px">
+        <div class="about-copy rv">
+          <p>I'm Bedirhan — a computer science student at the Technical University of Munich, living in Stuttgart. I got into programming the way most people do: trying to make a computer do something slightly dumb, failing repeatedly, and getting completely hooked the moment it finally worked.</p>
+          <p>Most of my time goes into university right now — algorithms, math, and enough theory to make your head spin. But I like balancing all that abstraction with things I can actually click on, which is why every project on this site runs live in your browser, backed by a small server I wrote myself.</p>
+          <p>This website is my sandbox. No frameworks, no templates, no page builders — one Express server, a few HTML files, and a lot of stubbornness. If something here breaks, at least I know exactly whose fault it is.</p>
+          <p>Not job-hunting at the moment, for the record. This is just my corner of the internet — but if you want to talk code, uni, or a half-baked idea, <a href="/contact">my inbox is open</a>.</p>
+        </div>
+
+        <dl class="facts rv">
+          <dt>Based in</dt><dd>Stuttgart, Germany 📍</dd>
+          <dt>Studying</dt><dd>B.Sc. Computer Science @ TUM</dd>
+          <dt>Speaks</dt><dd>Turkish · English · German</dd>
+          <dt>Currently into</dt><dd>Algorithms, the web, good coffee</dd>
+          <dt>Status</dt><dd>Head down, building &amp; learning</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head rv"><h2>How this site <span class="hl">works</span></h2></div>
+      <div class="about-grid">
+        <div class="about-copy rv">
+          <p>People kept telling me a personal site is "just a landing page," so I built mine with an actual backend out of spite. A small Node.js server (Express, nothing else) serves every page and exposes a real REST API — the guestbook on the home page writes to it, the projects page renders from it, and the visit counter in the footer reads from it.</p>
+          <p>Storage is plain JSON files — no database server to babysit, which is exactly the right amount of infrastructure for a personal site. Inputs get sanitized, spammy fingers get rate-limited, and everything degrades gracefully if the API ever naps.</p>
+          <p>Total dependency count: <strong>one</strong>. I like it that way.</p>
+        </div>
+        <div class="api-box rv">
+          <pre><span class="c"># the API — try these, they're live</span>
+<span class="m">GET</span>  <span class="p">/api/projects</span>   <span class="c"># project list</span>
+<span class="m">GET</span>  <span class="p">/api/guestbook</span>  <span class="c"># notes on the wall</span>
+<span class="m">POST</span> <span class="p">/api/guestbook</span>  <span class="c"># pin a note</span>
+<span class="m">POST</span> <span class="p">/api/contact</span>    <span class="c"># message me</span>
+<span class="m">GET</span>  <span class="p">/api/stats</span>      <span class="c"># visit counter</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>That's me.<br><a href="/contact">Now your turn →</a></h2>
+    <div class="foot-links">
+      <a href="https://github.com/bedirhancivan" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/bedirhancivan" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:hello@bedirhancivan.com">hello@bedirhancivan.com</a>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Bedirhan Civan · hand-built with Express + vanilla JS</span>
+      <span id="visits"></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

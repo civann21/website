@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Bedirhan Civan</title>
+<meta name="description" content="Get in touch with Bedirhan Civan — the form actually works, it posts to the site's own backend.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF5C38'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-weight='900' font-size='19' fill='%23F6F4EE' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script defer src="/js/main.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="logo" href="/">bedirhan<span>.</span>civan</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects">Projects</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a class="btn small ghost head-cta" href="/#guestbook">Sign the wall ✍️</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="eyebrow rv">No recruiters' hotline — just a mailbox</p>
+      <h1 class="rv">Say <span class="hl">hi</span> 👋</h1>
+      <p class="lede rv" style="max-width:56ch;color:var(--ink-soft);margin-top:22px">
+        I'm not looking for roles right now — this is just my corner of the internet. But if you want to talk code, university, Stuttgart, or an idea you can't stop thinking about, go ahead. This form posts straight to my site's backend, no third-party service in between.
+      </p>
+
+      <div style="margin-top:44px" class="rv">
+        <form class="form-card" id="contact-form" autocomplete="off">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" type="text" name="name" maxlength="60" required placeholder="Ada Lovelace">
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" type="email" name="email" maxlength="80" required placeholder="ada@analytical.engine">
+          </div>
+          <div class="field">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" name="message" rows="6" maxlength="2000" required placeholder="Hey Bedirhan, …"></textarea>
+          </div>
+          <button class="btn primary" type="submit">Send it →</button>
+          <p class="form-status" id="form-status"></p>
+        </form>
+      </div>
+
+      <p class="demo-note rv" style="margin-top:44px">
+        Prefer plain old email? <a href="mailto:hello@bedirhancivan.com">hello@bedirhancivan.com</a> works too.
+        Or leave something public on <a href="/#guestbook">the wall</a>.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Or find me here →</h2>
+    <div class="foot-links">
+      <a href="https://github.com/bedirhancivan" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/bedirhancivan" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:hello@bedirhancivan.com">hello@bedirhancivan.com</a>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Bedirhan Civan · hand-built with Express + vanilla JS</span>
+      <span id="visits"></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
