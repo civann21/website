@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bedirhan Civan — CS student, builder of small useful things</title>
+<meta name="description" content="Bedirhan Civan — computer science student at TUM, based in Stuttgart. Interactive projects, a living guestbook, and a hand-built site with zero frameworks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF5C38'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-weight='900' font-size='19' fill='%23F6F4EE' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script defer src="/js/main.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="logo" href="/">bedirhan<span>.</span>civan</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/projects">Projects</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a class="btn small ghost head-cta" href="#guestbook">Sign the wall ✍️</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow rv"><b>●</b> Stuttgart, Germany &nbsp;·&nbsp; Computer Science @ TUM</p>
+      <h1 class="rv">Hey, I'm <span class="hl">Bedirhan</span>.<br>
+      I build things that <em class="squig">actually run</em>.</h1>
+      <p class="lede rv">Computer science student by day, web tinkerer by night. Everything on this site works for real — the projects are live apps, the guestbook writes to a real backend, and there's not a single framework in sight. Go on, poke around.</p>
+      <div class="hero-cta rv">
+        <a class="btn primary" href="/projects">See the projects →</a>
+        <a class="btn ghost" href="#guestbook">Leave me a note</a>
+      </div>
+      <div class="hero-stickers">
+        <div class="sticker s1" data-drag>🎓 CS @ TUM</div>
+        <div class="sticker s2" data-drag>📍 Stuttgart</div>
+        <div class="sticker s3" data-drag>☕ chronically caffeinated</div>
+        <div class="sticker s4" data-drag>👆 drag me</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Bedirhan Civan</span><span>✦</span><span>CS @ TUM</span><span>✦</span><span>Stuttgart</span><span>✦</span><span>Zero frameworks</span><span>✦</span><span>Hand-built</span><span>✦</span>
+      <span>Bedirhan Civan</span><span>✦</span><span>CS @ TUM</span><span>✦</span><span>Stuttgart</span><span>✦</span><span>Zero frameworks</span><span>✦</span><span>Hand-built</span><span>✦</span>
+    </div>
+  </div>
+
+  <!-- ================= FEATURED PROJECTS ================= -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head rv">
+        <h2>Things you can <span class="hl">play with</span></h2>
+        <a class="more" href="/projects">All projects →</a>
+      </div>
+      <div class="cards">
+
+        <a class="card rv" href="/projects/pathfinder">
+          <div class="thumb coral">
+            <svg width="120" height="90" viewBox="0 0 120 90" fill="none">
+              <g stroke="#1B1917" stroke-opacity=".25"><path d="M0 22.5h120M0 45h120M0 67.5h120M24 0v90M48 0v90M72 0v90M96 0v90"/></g>
+              <rect x="4" y="49" width="16" height="15" rx="3" fill="#2FBF8F" stroke="#1B1917" stroke-width="2"/>
+              <rect x="100" y="26" width="16" height="15" rx="3" fill="#FF5C38" stroke="#1B1917" stroke-width="2"/>
+              <path d="M12 56 h36 v-22 h36 v-2" stroke="#2F4BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="50" y="49" width="20" height="15" fill="#1B1917"/>
+              <rect x="26" y="4" width="20" height="15" fill="#1B1917"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Pathfinder <span class="badge">Live</span></h3>
+            <p>Draw a maze, pick an algorithm, and watch BFS, Dijkstra, Greedy and A* fight their way to the exit.</p>
+            <div class="chips"><span class="chip">Algorithms</span><span class="chip">Vanilla JS</span></div>
+            <span class="go">Open the demo →</span>
+          </div>
+        </a>
+
+        <a class="card rv" href="/projects/sortlab">
+          <div class="thumb cobalt">
+            <svg width="120" height="90" viewBox="0 0 120 90" fill="none">
+              <g stroke="#1B1917" stroke-width="2">
+                <rect x="6"  y="52" width="12" height="34" fill="#F6F4EE"/>
+                <rect x="24" y="30" width="12" height="56" fill="#FF5C38"/>
+                <rect x="42" y="62" width="12" height="24" fill="#F6F4EE"/>
+                <rect x="60" y="14" width="12" height="72" fill="#2F4BFF"/>
+                <rect x="78" y="42" width="12" height="44" fill="#F6F4EE"/>
+                <rect x="96" y="24" width="12" height="62" fill="#FFC53D"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Sort Lab <span class="badge">Live</span></h3>
+            <p>Five sorting algorithms racing bar by bar, with live counters for every comparison and write.</p>
+            <div class="chips"><span class="chip">Algorithms</span><span class="chip">Async JS</span></div>
+            <span class="go">Open the demo →</span>
+          </div>
+        </a>
+
+        <a class="card rv" href="/projects/life">
+          <div class="thumb mint">
+            <svg width="120" height="90" viewBox="0 0 120 90" fill="none">
+              <g fill="#1B1917">
+                <rect x="34" y="16" width="12" height="12" rx="2"/>
+                <rect x="48" y="30" width="12" height="12" rx="2"/>
+                <rect x="20" y="44" width="12" height="12" rx="2"/>
+                <rect x="34" y="44" width="12" height="12" rx="2"/>
+                <rect x="48" y="44" width="12" height="12" rx="2"/>
+              </g>
+              <g fill="#FF5C38">
+                <rect x="76" y="58" width="12" height="12" rx="2"/>
+                <rect x="90" y="58" width="12" height="12" rx="2"/>
+                <rect x="76" y="72" width="12" height="12" rx="2"/>
+                <rect x="90" y="72" width="12" height="12" rx="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Game of Life <span class="badge">Live</span></h3>
+            <p>Conway's cellular automaton on a canvas. Paint cells, fire the glider gun, watch chaos organize itself.</p>
+            <div class="chips"><span class="chip">Canvas</span><span class="chip">Simulation</span></div>
+            <span class="go">Open the demo →</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RIGHT NOW ================= -->
+  <section>
+    <div class="wrap">
+      <div class="section-head rv"><h2>Right <span class="hl">now</span></h2></div>
+      <div class="tiles">
+        <div class="tile rv">
+          <span class="t-label">📚 Studying</span>
+          <p>B.Sc. Computer Science at the Technical University of Munich — currently wading through algorithms, math, and just enough theory to be dangerous.</p>
+        </div>
+        <div class="tile rv">
+          <span class="t-label">🔧 Building</span>
+          <p>Interactive algorithm visualizers, and the very site you're reading — Express on the back, vanilla JS on the front, all hand-rolled.</p>
+        </div>
+        <div class="tile rv">
+          <span class="t-label">📍 Living</span>
+          <p>Stuttgart, Germany. Yes, the city of cars. No, I don't own one yet — the S-Bahn and I have an understanding.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUESTBOOK ================= -->
+  <section class="guestbook" id="guestbook">
+    <div class="wrap">
+      <p class="eyebrow rv">Powered by my own little API — <span class="mono">POST /api/guestbook</span></p>
+      <h2 class="rv">The <span class="hl">wall</span></h2>
+      <p class="gb-sub rv">Leave a note. It gets saved to this site's backend for real — pick a color, pin it, and it'll still be here next time.</p>
+
+      <form class="gb-form rv" id="gb-form" autocomplete="off">
+        <input class="f-name" type="text" name="name" placeholder="Your name" maxlength="32">
+        <input class="f-msg" type="text" name="message" placeholder="Say something nice (or funny)" maxlength="140" required>
+        <div class="swatches" role="radiogroup" aria-label="Note color">
+          <input type="radio" name="color" value="sun" id="c-sun" checked><label class="sw-sun" for="c-sun" title="Sun"></label>
+          <input type="radio" name="color" value="coral" id="c-coral"><label class="sw-coral" for="c-coral" title="Coral"></label>
+          <input type="radio" name="color" value="mint" id="c-mint"><label class="sw-mint" for="c-mint" title="Mint"></label>
+          <input type="radio" name="color" value="lilac" id="c-lilac"><label class="sw-lilac" for="c-lilac" title="Lilac"></label>
+          <input type="radio" name="color" value="sky" id="c-sky"><label class="sw-sky" for="c-sky" title="Sky"></label>
+        </div>
+        <button class="btn small ghost" type="submit">Pin it 📌</button>
+      </form>
+      <p class="gb-status" id="gb-status"></p>
+
+      <div class="wall" id="gb-wall">
+        <p class="wall-offline">Loading the wall…</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Thanks for scrolling.<br><a href="/contact">Say hi →</a></h2>
+    <div class="foot-links">
+      <!-- EDIT ME: your real profiles -->
+      <a href="https://github.com/bedirhancivan" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/bedirhancivan" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:hello@bedirhancivan.com">hello@bedirhancivan.com</a>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Bedirhan Civan · hand-built with Express + vanilla JS</span>
+      <span id="visits"></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
